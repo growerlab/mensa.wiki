@@ -22,6 +22,17 @@ Startup Frame like Data Frame, type and exvalue is zero.
 //frame-header ArgvLen Argv EnvLen Env
 ```
 
+Argv details (ArgvLen include all NUL):
+
+```
+arg0 NUL arg1 NUL ... argN NUL
+```
+
+Env details  (EnvLen include all NUL)::
+
+```
+env0=A NUL env1=b NUL ... envN=X NUL
+```
 
 
 ### Control Frame
