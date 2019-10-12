@@ -1,0 +1,40 @@
+# Mensa Thin Frame Protocol
+
+## Frame
+
+### Frame Header
+
+```c
+struct frame_head{
+ uint16_t datalen;
+ uint8_t type;
+ uint8_t exvalue;
+};
+```
+### Startup Frame
+Startup Frame like Data Frame, type and exvalue is zero.
+
+```txt
++--------------+---------+-----+
+| Frame Header | Argv    | Env |
++--------------+---------+-----+
+
+//frame-header ArgvLen Argv EnvLen Env
+```
+
+
+
+### Control Frame
+
+Control Frame datalen is zero and type not zero.
+
+|Frame|Magic Number|Details|
+|---|---|---|
+|PING|1|Keep Alive exvalue ignore|
+|Close I/O|2|stdin-0,stdout-1,stderr-2|
+|Exit code|3|0~255|
+|Control Result|4|OK: 0,ERROR table 1~255|
+
+### Data Frame
+
+Read `Data Frame` flush buffer[datalen].
