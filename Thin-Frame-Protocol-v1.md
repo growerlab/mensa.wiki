@@ -34,6 +34,14 @@ Env details  (EnvLen include all NUL)::
 env0=A NUL env1=b NUL ... envN=X NUL
 ```
 
+Startup Frame result:
+
+```c
+struct startup_frame_result{
+ uint32_t status; //
+ char kmessage[124]; // short message
+};
+```
 
 ### Control Frame
 
