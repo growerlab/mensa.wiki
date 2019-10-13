@@ -21,6 +21,7 @@ Startup Frame like Data Frame, type and exvalue is zero.
 
 //frame-header ArgvLen Argv EnvLen Env
 ```
+ArgvLen and EnvLen uint16 (Network Byte Order)
 
 Argv details (ArgvLen include all NUL):
 
