@@ -6,7 +6,7 @@
 
 ```c
 struct frame_head{
- uint16_t datalen;
+ uint16_t datalen;// Network byte order
  uint8_t type;
  uint8_t exvalue;
 };
