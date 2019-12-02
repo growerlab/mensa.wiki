@@ -6,11 +6,14 @@
 
 ```c
 struct frame_head{
- uint16_t datalen;// Network byte order
+ uint16_t datalen;// LE
  uint8_t type;
  uint8_t exvalue;
 };
 ```
+Why Little Endian, because almost all popular operating system platforms basically adopt Little Endian.
+
+
 ### Startup Frame
 Startup Frame like Data Frame, type and exvalue is zero.
 
@@ -18,6 +21,8 @@ Startup Frame like Data Frame, type and exvalue is zero.
 +--------------+---------+-----+
 | Frame Header | Argv    | Env |
 +--------------+---------+-----+
+
+http://bsonspec.org/spec.html
 
 //frame-header ArgvLen Argv EnvLen Env
 ```
