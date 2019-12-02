@@ -26,7 +26,7 @@ http://bsonspec.org/spec.html
 
 //frame-header ArgvLen Argv EnvLen Env
 ```
-ArgvLen and EnvLen uint16 (Network Byte Order)
+ArgvLen and EnvLen uint16 (LE)
 
 Argv details (ArgvLen include all NUL):
 
